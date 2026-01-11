@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>VAIYUSH Game Maker AI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: #2b2b2b; /* ultra violent grey */
+        font-family: Arial, sans-serif;
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    h1 {
+        margin-bottom: 10px;
+        font-size: 22px;
+    }
+
+    textarea {
+        width: 85%;
+        max-width: 400px;
+        height: 100px;
+        background: #1e1e1e;
+        color: white;
+        border: 2px solid black;
+        padding: 10px;
+        font-size: 14px;
+        resize: none;
+    }
+
+    button {
+        margin-top: 15px;
+        padding: 12px 25px;
+        background: black;
+        color: white;
+        border: none;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    button:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+    }
+
+    #status {
+        margin-top: 15px;
+        font-size: 14px;
+        min-height: 20px;
+    }
+
+    footer {
+        position: fixed;
+        bottom: 8px;
+        font-size: 12px;
+        opacity: 0.8;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>😎 Bro, tell me your plan...</h1>
+
+<textarea id="idea" placeholder="Describe your 2D game or app idea here..."></textarea>
+
+<button onclick="startBuild()">Build My App</button>
+
+<div id="status"></div>
+
+<button id="apkBtn" disabled onclick="getApk()">Get APK</button>
+
+<footer>FROM VAIYUSH</footer>
+
+<script>
+function startBuild() {
+    const idea = document.getElementById("idea").value.trim();
+    const status = document.getElementById("status");
+
+    if (idea === "") {
+        status.innerHTML = "😐 Bro... pehle idea likh to sahi.";
+        return;
+    }
+
+    status.innerHTML = "😎 Chill bro... your app is building.<br>⏳ Estimated time: 24 hours";
+
+    // Simulated early completion (for demo)
+    setTimeout(() => {
+        status.innerHTML = "🔥 Surprise! Your app is ready earlier than expected.";
+        document.getElementById("apkBtn").disabled = false;
+    }, 8000); // demo: 8 seconds
+}
+
+function getApk() {
+    alert("😎 APK download will start from server.\n(Backend integration required)");
+}
+</script>
+
+</body>
+</html>
